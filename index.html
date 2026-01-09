@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Wife</title>
+<style>
+body {
+    font-family: 'Arial', sans-serif;
+    background: linear-gradient(to bottom, #ffecd2, #fcb69f);
+    margin: 0; padding: 0;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; overflow: hidden;
+}
+#container {
+    width:500px; height:700px;
+    background:#fff0f5; border-radius:20px;
+    box-shadow:0 15px 40px rgba(0,0,0,0.25);
+    position:relative; overflow:hidden;
+}
+#catBox {
+    width:150px;height:150px;
+    background:#ffb6c1;border-radius:50%;
+    position:absolute;bottom:-200px;left:50%;
+    transform:translateX(-50%);
+    display:flex;justify-content:center;align-items:center;
+    font-weight:bold;color:white;font-size:18px;
+    animation:catEnter 1s forwards;
+}
+#catTail {width:10px;height:50px;background:#ff69b4;
+position:absolute;bottom:20px;left:70px;border-radius:5px;
+transform-origin:bottom;animation:tailWag 0.5s infinite alternate;}
+#catEyes {width:60px;height:20px;background:white;
+border-radius:50%;position:absolute;top:40px;display:flex;justify-content:space-between;padding:0 10px;}
+.eye {width:12px;height:12px;background:black;border-radius:50%;animation:blink 3s infinite;}
+#catPaw {width:20px;height:20px;background:#fff;border-radius:50%;
+position:absolute;bottom:20px;right:-20px;animation:pawWave 2s infinite alternate;display:none;}
+#title {text-align:center;font-size:26px;margin-top:30px;color:#d63384;text-shadow:2px 2px 5px #fff;}
+#content {padding:20px;font-size:18px;min-height:400px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;}
+.page {display:none;animation:fadeIn 0.8s;position:relative;}
+.active {display:block;}
+button {padding:12px 25px;margin:10px;background:#ff69b4;border:none;border-radius:12px;color:white;font-size:16px;cursor:pointer;transition:0.3s;box-shadow:0 5px 15px rgba(0,0,0,0.2);}
+button:hover {background:#d63384;transform:scale(1.1);}
+
+/* Animations */
+@keyframes fadeIn {from {opacity:0;transform:translateY(20px);} to {opacity:1;transform:translateY(0);}}
+@keyframes catEnter {0% {bottom:-200px;} 100% {bottom:50px;}}
+@keyframes tailWag {0% {transform:rotate(0deg);} 100% {transform:rotate(30deg);}}
+@keyframes blink {0%,90%,100%{height:12px;}95%{height:2px;}}
+.jump {animation:jumpCat 0.6s forwards;}
+@keyframes jumpCat {0%{bottom:50px;}50%{bottom:80px;}100%{bottom:50px;}}
+@keyframes pawWave {0%{transform:translateX(0);}100%{transform:translateX(-10px);}}
+.sparkle {position:absolute;width:10px;height:10px;border-radius:50%;background:#fff2a3;animation:sparkleAnim 1s infinite;}
+@keyframes sparkleAnim {0%{opacity:1;transform:scale(1) translateY(0);}50%{opacity:0.5;transform:scale(0.5) translateY(-10px);}100%{opacity:0;transform:scale(1) translateY(0);}}
+.heart {position:absolute;width:15px;height:15px;background:red;clip-path:polygon(50% 0%, 100% 35%, 80% 100%, 50% 80%, 20% 100%,0% 35%);animation:heartAnim 1.5s forwards;}
+@keyframes heartAnim {0%{opacity:1;transform:translateY(0) scale(0.5);}100%{opacity:0;transform:translateY(-100px) scale(1.2);}}
+</style>
+</head>
+<body>
+
+<audio id="bgMusic" src="https://www.bensound.com/bensound-music/bensound-sunny.mp3" autoplay loop></audio>
+
+<div id="container">
+<div id="title">Sweet Wife</div>
+<div id="catBox">
+Moshi Cat 😺
+<div id="catTail"></div>
+<div id="catEyes"><div class="eye"></div><div class="eye"></div></div>
+<div id="catPaw"></div>
+</div>
+
+<div id="content">
+<div class="page active" id="page1">
+<p>Hello! Kaise ho? 🙂</p>
+<button onclick="nextPage('han')">Han, theek hun</button>
+<button onclick="nextPage('nahi')">Nahi, theek nahi hun</button>
+</div>
+<div class="page" id="page2">
+<p>"Tere bina zindagi adhoori si lagti hai,<br>Har pal bas teri yaadon me khoyi si lagti hai."</p>
+<button onclick="nextPage('next')">Next</button>
+<button onclick="nextPage('love')">Dil se pyar</button>
+</div>
+<div class="page" id="page3">
+<p>"Moshi Cat ke saath bitaye har lamhe,<br>Mere dil me hamesha bas gaye."</p>
+<button onclick="nextPage('next')">Next</button>
+<button onclick="nextPage('hug')">Hug de</button>
+</div>
+<div class="page" id="page4">
+<p>"Teri muskan meri khushi ka sabab hai,<br>Teri aankhon me hi mera ghar hai."</p>
+<button onclick="nextPage('next')">Next</button>
+<button onclick="nextPage('smile')">Muskaan de</button>
+</div>
+<div class="page" id="page5">
+<p>"Raat ke andhere me bhi teri roshni dikhti hai,<br>Tere pyaar me hi meri duniya bashti hai."</p>
+<button onclick="nextPage('next')">Next</button>
+<button onclick="nextPage('kiss')">Kiss bhej</button>
+</div>
+<div class="page" id="page6">
+<p>"Moshi Cat, tera saath meri zindagi ka sabse khoobsurat hissa hai.<br>
+Har din tere saath guzarne ka sapna hi mujhe jeene ki wajah deta hai.<br>
+Tere bina sab adhoora hai, aur tera pyar hi meri duniya ka sabse sundar rang hai.<br>
+Hamesha tere saath rehna chahta hun, aur tera har pal khushiyan se bhara ho."</p>
+<button onclick="nextPage('love')">Love</button>
+<button onclick="nextPage('repeat')">Repeat</button>
+</div>
+</div>
+</div>
+
+<script>
+let currentPage=1;
+let catBox=document.getElementById("catBox");
+let tail=document.getElementById("catTail");
+let eyes=document.querySelectorAll(".eye");
+let paw=document.getElementById("catPaw");
+let content=document.getElementById("content");
+
+const greetings=["Hello! Kaise ho?","Tere bina zindagi adhoori si lagti hai","Moshi Cat ke saath bitaye har lamhe","Teri muskan meri khushi ka sabab hai","Raat ke andhere me bhi teri roshni dikhti hai","Moshi Cat, tera saath meri zindagi ka sabse khoobsurat hissa hai"];
+const expressions=[{tailSpeed:0.5,eyeHeight:12,paw:false},{tailSpeed:0.7,eyeHeight:12,paw:true},{tailSpeed:0.3,eyeHeight:2,paw:true},{tailSpeed:0.5,eyeHeight:12,paw:false},{tailSpeed:0.6,eyeHeight:12,paw:true},{tailSpeed:0.4,eyeHeight:12,paw:true}];
+
+function playVoice(text){let utter=new SpeechSynthesisUtterance(text);utter.rate=1;speechSynthesis.speak(utter);}
+function updateExpression(page){tail.style.animationDuration=expressions[page-1].tailSpeed+"s";eyes.forEach(e=>e.style.height=expressions[page-1].eyeHeight+"px");paw.style.display=expressions[page-1].paw?"block":"none";}
+function createSparkle(){let s=document.createElement("div");s.className="sparkle";s.style.left=Math.random()*460+"px";s.style.top=Math.random()*350+"px";content.appendChild(s);setTimeout(()=>{s.remove();},1000);}
+function createHeart(){let h=document.createElement("div");h.className="heart";h.style.left=Math.random()*460+"px";h.style.top=Math.random()*350+"px";content.appendChild(h);setTimeout(()=>{h.remove();},1500);}
+function nextPage(option){if(option) console.log("User Response:",option);playVoice(greetings[currentPage-1]);catBox.classList.add("jump");setTimeout(()=>{catBox.classList.remove("jump");},600);document.getElementById(`page${currentPage}`).classList.remove('active');if(option==="repeat") currentPage=0;currentPage++;if(currentPage>6) currentPage=6;document.getElementById(`page${currentPage}`).classList.add('active');updateExpression(currentPage);for(let i=0;i<5;i++) setTimeout(createSparkle,i*200);for(let i=0;i<3;i++) setTimeout(createHeart,i*400);}
+window.onload=()=>{playVoice(greetings[0]);};
+</script>
+</body>
+</html>
